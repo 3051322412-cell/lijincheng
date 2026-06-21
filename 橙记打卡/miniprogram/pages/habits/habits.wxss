@@ -1,0 +1,381 @@
+/* pages/habits/habits.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 140rpx;
+}
+
+/* ===== 顶部统计卡片 ===== */
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 20rpx 30rpx 30rpx;
+  padding: 40rpx 20rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.35);
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-number {
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.stats-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.stats-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== 习惯列表 ===== */
+.habit-list {
+  padding: 0 30rpx;
+}
+
+.habit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+  animation: slideIn 0.3s ease both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.habit-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.habit-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.habit-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.habit-status {
+  font-size: 22rpx;
+  color: #b2bec3;
+  margin-top: 4rpx;
+}
+
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.delete-btn {
+  font-size: 36rpx;
+  padding: 8rpx;
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+
+.delete-btn:active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.empty-state .icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-state .text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.empty-state .sub-text {
+  font-size: 26rpx;
+  color: #b2bec3;
+  margin-top: 12rpx;
+}
+
+/* ===== 底部按钮 ===== */
+.bottom-bar {
+  position: fixed;
+  bottom: 120rpx;
+  left: 0;
+  right: 0;
+  padding: 0 30rpx;
+}
+
+.add-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.4);
+}
+
+.add-btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.add-icon {
+  font-size: 40rpx;
+  font-weight: 300;
+}
+
+/* ===== 弹窗 ===== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  width: 85%;
+  max-height: 80vh;
+  background: #ffffff;
+  border-radius: 30rpx;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(60rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx;
+  border-bottom: 2rpx solid #f1f2f6;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #b2bec3;
+  padding: 10rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2d3436;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx 24rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+  height: 80rpx;           /* 固定高度 */
+  line-height: 80rpx;      /* 行高等于高度，垂直居中 */
+}
+
+
+
+.form-input:focus {
+  border-color: #667eea;
+}
+
+/* ===== 图标网格 ===== */
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.icon-option {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: 3rpx solid #e8e8e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  transition: all 0.3s;
+}
+
+.icon-option.active {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
+}
+
+/* ===== 颜色网格 ===== */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.color-option {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.color-option.active {
+  border-color: #2d3436;
+  transform: scale(1.15);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+}
+
+.color-option .check {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 弹窗底部按钮 ===== */
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx 30rpx;
+  border-top: 2rpx solid #f1f2f6;
+}
+
+.modal-footer button {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  line-height: 80rpx;
+  padding: 0;
+}
+
+.btn-cancel {
+  background: #f1f2f6;
+  color: #636e72;
+}
+
+.btn-cancel:active {
+  opacity: 0.7;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.btn-confirm:active {
+  opacity: 0.8;
+}

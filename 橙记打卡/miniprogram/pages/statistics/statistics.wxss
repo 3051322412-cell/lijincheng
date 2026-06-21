@@ -1,0 +1,183 @@
+/* pages/statistics/statistics.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 20rpx 30rpx 140rpx;
+}
+
+/* ===== 顶部统计卡片 ===== */
+.stats-header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 20rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.35);
+  margin-bottom: 30rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-number {
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.stats-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+  margin-bottom: 24rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+/* ===== 日历 ===== */
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+.week-label {
+  font-size: 24rpx;
+  color: #b2bec3;
+  font-weight: 500;
+  padding: 8rpx 0;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16rpx;
+  background: #f8f9fa;
+  transition: all 0.2s;
+}
+
+.day-cell.empty {
+  background: transparent;
+}
+
+.day-cell.checked {
+  background: rgba(102, 126, 234, 0.15);
+}
+
+.day-cell.checked .day-number {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.day-number {
+  font-size: 28rpx;
+  color: #2d3436;
+}
+
+.day-dot {
+  font-size: 16rpx;
+  color: #667eea;
+  margin-top: 2rpx;
+}
+
+/* ===== 排行榜 ===== */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.rank-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  transition: all 0.2s;
+}
+
+.rank-item:active {
+  transform: scale(0.98);
+}
+
+.rank-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rank-number {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #b2bec3;
+  width: 36rpx;
+  text-align: center;
+}
+
+.rank-item:first-child .rank-number {
+  color: #FECA57;
+}
+.rank-item:nth-child(2) .rank-number {
+  color: #b2bec3;
+}
+.rank-item:nth-child(3) .rank-number {
+  color: #E17055;
+}
+
+.rank-icon {
+  font-size: 36rpx;
+}
+
+.rank-name {
+  font-size: 28rpx;
+  color: #2d3436;
+  font-weight: 500;
+}
+
+.rank-right .rank-streak {
+  font-size: 26rpx;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #b2bec3;
+}

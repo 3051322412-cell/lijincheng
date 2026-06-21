@@ -1,0 +1,141 @@
+/* pages/mine/mine.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 20rpx 30rpx 140rpx;
+}
+
+/* ===== 用户信息卡片 ===== */
+.user-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 30rpx;
+  padding: 40rpx 30rpx 30rpx;
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.35);
+  margin-bottom: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.user-detail {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.user-name {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.user-id {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-top: 30rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  color: #ffffff;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24rpx;
+  margin-top: 6rpx;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 50rpx;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== 菜单卡片 ===== */
+.menu-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  margin-bottom: 30rpx;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  border-bottom: 2rpx solid #f1f2f6;
+  transition: background 0.2s;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: #f8f9fa;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  color: #2d3436;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #b2bec3;
+}
+
+/* ===== 版本信息 ===== */
+.version {
+  text-align: center;
+  font-size: 24rpx;
+  color: #b2bec3;
+  padding: 20rpx 0;
+}

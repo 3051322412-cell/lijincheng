@@ -1,0 +1,87 @@
+<!-- 自定义导航栏 -->
+<view class="custom-nav">
+  <text class="nav-title">今日打卡</text>
+</view>
+<view class="container">
+  
+  <!-- ===== 顶部状态卡片 ===== -->
+  <view class="header-card">
+    <view class="header-top">
+      <view class="date-info">
+        <text class="date">{{todayDate}}</text>
+        <text class="weekday">{{weekDay}}</text>
+      </view>
+      <view class="progress-info">
+        <text class="progress-text">{{completedCount}}/{{totalCount}}</text>
+      </view>
+    </view>
+    
+    <!-- 环形进度条 -->
+    <view class="progress-ring-wrapper">
+      <view class="progress-ring">
+        <view class="ring-bg"></view>
+        <view class="ring-fill" style="transform: rotate({{progressDeg}}deg);"></view>
+        <view class="ring-center">
+          <text class="ring-percent">{{progressPercent}}%</text>
+          <text class="ring-label">完成率</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="header-footer">
+      <text class="motivation">{{motivationText}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 习惯列表 ===== -->
+  <view class="habit-list">
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{habits.length === 0}}">
+      <text class="icon">📋</text>
+      <text class="text">还没有习惯，快去添加吧！</text>
+      <button class="btn-primary empty-btn" bindtap="goToHabits">+ 添加习惯</button>
+    </view>
+
+    <!-- 习惯卡片列表 -->
+    <view class="habit-card" wx:for="{{habits}}" wx:key="_id" 
+          style="border-left: 8rpx solid {{item.color || '#667eea'}};">
+      
+      <view class="habit-left">
+        <text class="habit-icon">{{item.icon || '✅'}}</text>
+        <view class="habit-info">
+          <text class="habit-name">{{item.name}}</text>
+          <text class="habit-streak">🔥 已连续 {{item.streak || 0}} 天</text>
+        </view>
+      </view>
+      
+      <view class="habit-right">
+        <!-- 已打卡显示对勾（点击可取消打卡） -->
+        <view class="checkin-done" wx:if="{{item.todayChecked}}" bindtap="handleCheckin" data-id="{{item._id}}" data-index="{{index}}">
+          <text class="checkmark">✓</text>
+        </view>
+        <!-- 未打卡显示打卡按钮 -->
+        <button class="checkin-btn" wx:else 
+                style="background: {{item.color || '#667eea'}};"
+                bindtap="handleCheckin" 
+                data-id="{{item._id}}"
+                data-index="{{index}}">
+          打卡
+        </button>
+      </view>
+      
+    </view>
+  </view>
+
+  <!-- 可拖动浮动按钮 -->
+  <view class="fab" 
+        style="left: {{fabX}}px; top: {{fabY}}px;"
+        bindtouchstart="onFabTouchStart"
+        bindtouchmove="onFabTouchMove"
+        bindtouchend="onFabTouchEnd">
+    <view class="fab-cross">
+      <view class="fab-horizontal"></view>
+      <view class="fab-vertical"></view>
+    </view>
+  </view>
+
+</view>

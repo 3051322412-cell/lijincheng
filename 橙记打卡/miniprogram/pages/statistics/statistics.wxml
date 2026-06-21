@@ -1,0 +1,68 @@
+<!-- pages/statistics/statistics.wxml -->
+<view class="container">
+  
+  <!-- ===== 顶部统计卡片 ===== -->
+  <view class="stats-header">
+    <view class="stats-item">
+      <text class="stats-number">{{totalHabits}}</text>
+      <text class="stats-label">全部习惯</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{monthCheckins}}</text>
+      <text class="stats-label">本月打卡</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-number">{{totalCheckins}}</text>
+      <text class="stats-label">总打卡次数</text>
+    </view>
+  </view>
+
+  <!-- ===== 月度日历 ===== -->
+  <view class="card">
+    <view class="card-title">
+      <text class="title-text">{{year}}年{{month}}月</text>
+    </view>
+    <view class="calendar">
+      <!-- 星期头 -->
+      <view class="week-row">
+        <text class="week-label" wx:for="{{weekLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+      <!-- 日期网格 -->
+      <view class="day-grid">
+        <view class="day-cell empty" wx:for="{{emptyDays}}" wx:key="*this"></view>
+        <view class="day-cell {{item.checked ? 'checked' : ''}}" 
+              wx:for="{{days}}" 
+              wx:key="date"
+              bindtap="onDayTap"
+              data-date="{{item.date}}">
+          <text class="day-number">{{item.day}}</text>
+          <text class="day-dot" wx:if="{{item.checked}}">●</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 习惯排行榜 ===== -->
+  <view class="card">
+    <view class="card-title">
+      <text class="title-text">🏆 习惯排行榜</text>
+    </view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{rankList}}" wx:key="_id">
+        <view class="rank-left">
+          <text class="rank-number">{{index + 1}}</text>
+          <text class="rank-icon">{{item.icon || '✅'}}</text>
+          <text class="rank-name">{{item.name}}</text>
+        </view>
+        <view class="rank-right">
+          <text class="rank-streak">🔥 {{item.streak || 0}}天</text>
+        </view>
+      </view>
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{rankList.length === 0}}">
+        <text class="empty-text">还没有打卡记录</text>
+      </view>
+    </view>
+  </view>
+
+</view>
